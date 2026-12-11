@@ -149,8 +149,7 @@ VERSION="${VERSION%%-*}"
 DO_ACCEL=true
 
 # dual_accel_detect.h only exists in kernel >= 5.14
-printf '%s\n' "$VERSION" "5.14" | sort -CV
-if [ "$?" -ne 1 ]; then
+if printf '%s\n' "$VERSION" "5.14" | sort -CV; then
     echo "Kernel version is < 5.14, dual_accel_detect.h not required"
     DO_ACCEL=false
 fi
